@@ -100,12 +100,14 @@ static const PrefixEntry kRomArtifactPrefixes[] = {
     PE("org.lunaris."),
     PE("org.omnirom."),
     PE("org.protonaosp."),
+    PE("org.predatoros."),
+    PE("com.predator."),
     { nullptr, 0 }
 };
 
 static const PrefixEntry kProcFilterKeywords[] = {
     PE("lineage"), PE("Lineage"), PE("crdroid"), PE("crDroid"),
-    PE("omnirom"), PE("aospa"),
+    PE("omnirom"), PE("aospa"), PE("predator"), PE("Predator"),
     { nullptr, 0 }
 };
 
@@ -131,8 +133,8 @@ static const char* const kMountFilterKeywords[] = {
 
 static const char* const kAllowlistedPackages[] = {
     "org.lineageos.updater",
-    "org.penguinos.updater",
-    "com.penguin.laboratory",
+    "org.predatoros.updater",
+    "com.predator.wings",
     nullptr
 };
 
@@ -917,8 +919,11 @@ int custom_rom_hide_openat(int dirfd, const char* path, int flags, mode_t mode) 
 static const char* const kSpoofedEmptyProps[] = {
     "ro.crdroid.version", "ro.lineage.version", "ro.lineage.build.version", "ro.cm.build.version",
     "ro.modversion", "ro.aospa.build.variant", "ro.aospa.device", "ro.aospa.version",
-    "ro.aospa.version.major", "ro.aospa.version.minor", "init.svc_debug_pid.adb_root",
-    "init.svc.adb_root", "service.adb.root", nullptr
+    "ro.aospa.version.major", "ro.aospa.version.minor",
+    "ro.predator.version", "ro.predator.display.version", "ro.predator.build.version",
+    "ro.predator.android.version", "ro.predator.codename", "ro.predator.build.type",
+    "ro.predator.build.date", "ro.predator.maintainer", "ro.predator.device",
+    "init.svc_debug_pid.adb_root", "init.svc.adb_root", "service.adb.root", nullptr
 };
 
 struct PropOverride { const char* name; const char* value; };
