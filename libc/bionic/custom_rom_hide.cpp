@@ -263,6 +263,9 @@ static bool name_is_zygote(const char* name) {
     if (len >= slen && strcmp(name + len - slen, kZygoteSuffix) == 0) return true;
     if (strcmp(name, "zygote") == 0 || strcmp(name, "zygote64") == 0) return true;
     if (strcmp(name, "usap32") == 0 || strcmp(name, "usap64") == 0) return true;
+    if (strcmp(name, "<pre-initialized>") == 0) return true;
+    if (strncmp(name, "app_process", 11) == 0 ||
+        strncmp(name, "/system/bin/app_process", 23) == 0) return true;
     return false;
 }
 
